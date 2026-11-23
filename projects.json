@@ -1,47 +1,421 @@
 [
   {
     "name": "UMA",
-    "desc": "<span class=\"lang-en\">Next-generation messenger. Secure, blazing fast, and intuitive communication focused on privacy and minimalistic design.</span><span class=\"lang-ru\">Мессенджер нового поколения. Безопасное, невероятно быстрое и интуитивно понятное общение с фокусом на приватность и минималистичный дизайн.</span>",
-    "url": "https://uma.crlx1q.com",
+    "desc": "<span class=\"lang-en\">A messenger for personal chats and communities, with files, voice and video calls. Web and Android clients connect to a shared backend.</span><span class=\"lang-ru\">Мессенджер для личного общения и сообществ: чаты, файлы, голосовые и видеозвонки. Веб-клиент и Android-приложение работают с единым сервером.</span>",
+    "url": "https://uma.crlx1q.com/",
     "flagship": true,
     "wide": true,
     "nameSize": "text-4xl tracking-tighter",
     "descSize": "text-lg",
     "tags": [
-      "Node.js",
-      "WebSockets",
-      "React",
-      "E2E Encrypt"
+      "Flutter",
+      "Fastify",
+      "MongoDB",
+      "WebSocket"
     ],
     "rating": 9.8,
     "totalChecks": 0,
     "successfulChecks": 0,
     "status": "live",
-    "uptime": "100.00"
+    "uptime": "100.00",
+    "id": "uma",
+    "description": {
+      "ru": "Мессенджер для личного общения и сообществ: чаты, файлы, голосовые и видеозвонки. Веб-клиент и Android-приложение работают с единым сервером.",
+      "en": "A messenger for personal chats and communities, with files, voice and video calls. Web and Android clients connect to a shared backend."
+    },
+    "kind": "mobile",
+    "repoUrl": "",
+    "downloadUrl": "",
+    "healthUrl": "",
+    "monitorUptime": true,
+    "platforms": [
+      "Web",
+      "Android"
+    ],
+    "badge": {
+      "ru": "",
+      "en": ""
+    },
+    "order": 10
+  },
+  {
+    "id": "glukvpn",
+    "name": "GlukVPN",
+    "description": {
+      "ru": "VPN-сервис с клиентами для Android и Windows. WireGuard-туннели, управление устройствами и собственный сервер выдачи доступа.",
+      "en": "A VPN service with Android and Windows clients, WireGuard tunnels, device management and a self-hosted access control backend."
+    },
+    "kind": "mobile",
+    "status": "live",
+    "url": "https://app.gluk.tech/",
+    "repoUrl": "https://github.com/crlx1q/GlukVPN",
+    "downloadUrl": "https://app.gluk.tech/download/",
+    "healthUrl": "",
+    "monitorUptime": true,
+    "platforms": [
+      "Android",
+      "Windows"
+    ],
+    "tags": [
+      "Flutter",
+      "WireGuard",
+      "Fastify",
+      "PostgreSQL"
+    ],
+    "rating": null,
+    "flagship": false,
+    "wide": false,
+    "nameSize": "text-2xl",
+    "descSize": "text-sm",
+    "badge": {
+      "ru": "",
+      "en": ""
+    },
+    "order": 20,
+    "uptime": null,
+    "desc": "<span class=\"lang-en\">A VPN service with Android and Windows clients, WireGuard tunnels, device management and a self-hosted access control backend.</span><span class=\"lang-ru\">VPN-сервис с клиентами для Android и Windows. WireGuard-туннели, управление устройствами и собственный сервер выдачи доступа.</span>"
+  },
+  {
+    "id": "glukwave",
+    "name": "GlukWave",
+    "description": {
+      "ru": "Музыкальный сервис для веба, Android и Windows: личная фонотека, плейлисты, тексты песен и комнаты для совместного прослушивания.",
+      "en": "A music service for web, Android and Windows, with a personal library, playlists, lyrics and rooms for listening together."
+    },
+    "kind": "web",
+    "status": "live",
+    "url": "https://wave.gluk.tech/",
+    "repoUrl": "",
+    "downloadUrl": "",
+    "healthUrl": "",
+    "monitorUptime": true,
+    "platforms": [
+      "Web",
+      "Android",
+      "Windows"
+    ],
+    "tags": [
+      "Flutter",
+      "Node.js",
+      "Socket.IO",
+      "FFmpeg"
+    ],
+    "rating": null,
+    "flagship": false,
+    "wide": true,
+    "nameSize": "text-3xl",
+    "descSize": "text-base",
+    "badge": {
+      "ru": "",
+      "en": ""
+    },
+    "order": 30,
+    "uptime": null,
+    "desc": "<span class=\"lang-en\">A music service for web, Android and Windows, with a personal library, playlists, lyrics and rooms for listening together.</span><span class=\"lang-ru\">Музыкальный сервис для веба, Android и Windows: личная фонотека, плейлисты, тексты песен и комнаты для совместного прослушивания.</span>"
   },
   {
     "name": "AiStudyMate",
-    "desc": "<span class=\"lang-en\">Personal AI tutor. An intelligent assistant for knowledge structuring and exam preparation.</span><span class=\"lang-ru\">Персональный ИИ-репетитор. Интеллектуальный помощник для структурирования знаний, подготовки к экзаменам.</span>",
-    "url": "https://aistudymate.crlx1q.com",
+    "desc": "<span class=\"lang-en\">A study companion with scanned notes, voice recordings, an AI tutor, study planning and flashcards for revision.</span><span class=\"lang-ru\">Учебный помощник: сканирование конспектов, голосовые заметки, AI-тьютор, план занятий и карточки для повторения.</span>",
+    "url": "https://aistudymate.crlx1q.com/",
     "tags": [
-      "Python",
-      "PyTorch",
-      "Next.js"
+      "Flutter",
+      "Node.js",
+      "MongoDB",
+      "AI"
     ],
     "rating": 8.5,
     "totalChecks": 0,
     "successfulChecks": 0,
     "status": "live",
-    "uptime": "100.00"
+    "uptime": "100.00",
+    "id": "aistudymate",
+    "description": {
+      "ru": "Учебный помощник: сканирование конспектов, голосовые заметки, AI-тьютор, план занятий и карточки для повторения.",
+      "en": "A study companion with scanned notes, voice recordings, an AI tutor, study planning and flashcards for revision."
+    },
+    "kind": "mobile",
+    "repoUrl": "https://github.com/crlx1q/Tester-AISM",
+    "downloadUrl": "",
+    "healthUrl": "",
+    "monitorUptime": true,
+    "platforms": [
+      "Android"
+    ],
+    "flagship": false,
+    "wide": false,
+    "nameSize": "text-2xl",
+    "descSize": "text-sm",
+    "badge": {
+      "ru": "",
+      "en": ""
+    },
+    "order": 40
+  },
+  {
+    "id": "walkguard",
+    "name": "WalkGuard",
+    "description": {
+      "ru": "Экспериментальный помощник для пешеходов: анализирует камеру на телефоне и показывает предупреждения поверх других приложений. Работает без облака.",
+      "en": "An experimental pedestrian attention aid that analyses the camera on-device and shows warnings above other apps, without cloud processing."
+    },
+    "kind": "mobile",
+    "status": "live",
+    "url": "",
+    "repoUrl": "https://github.com/crlx1q/WalkGuard",
+    "downloadUrl": "https://github.com/crlx1q/WalkGuard/releases/latest",
+    "healthUrl": "",
+    "monitorUptime": false,
+    "platforms": [
+      "Android"
+    ],
+    "tags": [
+      "Flutter",
+      "Kotlin",
+      "CameraX",
+      "On-device AI"
+    ],
+    "rating": null,
+    "flagship": false,
+    "wide": false,
+    "nameSize": "text-2xl",
+    "descSize": "text-sm",
+    "badge": {
+      "ru": "",
+      "en": ""
+    },
+    "order": 50,
+    "uptime": null,
+    "desc": "<span class=\"lang-en\">An experimental pedestrian attention aid that analyses the camera on-device and shows warnings above other apps, without cloud processing.</span><span class=\"lang-ru\">Экспериментальный помощник для пешеходов: анализирует камеру на телефоне и показывает предупреждения поверх других приложений. Работает без облака.</span>"
+  },
+  {
+    "id": "waypoint-ai",
+    "name": "WayPoint AI",
+    "description": {
+      "ru": "Планировщик поездок с AI: превращает запрос или фото локации в маршрут, подборку мест и почасовой план с учётом погоды.",
+      "en": "An AI trip planner that turns a request or location photo into a route, places to visit and an hourly itinerary informed by the weather."
+    },
+    "kind": "mobile",
+    "status": "offline",
+    "url": "https://waypoint.crlx1q.com/",
+    "repoUrl": "https://github.com/crlx1q/WayPointAi",
+    "downloadUrl": "",
+    "healthUrl": "https://waypoint.crlx1q.com/api/health",
+    "monitorUptime": true,
+    "platforms": [
+      "Android"
+    ],
+    "tags": [
+      "Flutter",
+      "Gemini",
+      "OpenStreetMap",
+      "Node.js"
+    ],
+    "rating": null,
+    "flagship": false,
+    "wide": false,
+    "nameSize": "text-2xl",
+    "descSize": "text-sm",
+    "badge": {
+      "ru": "",
+      "en": ""
+    },
+    "order": 60,
+    "uptime": null,
+    "desc": "<span class=\"lang-en\">An AI trip planner that turns a request or location photo into a route, places to visit and an hourly itinerary informed by the weather.</span><span class=\"lang-ru\">Планировщик поездок с AI: превращает запрос или фото локации в маршрут, подборку мест и почасовой план с учётом погоды.</span>"
+  },
+  {
+    "id": "sprout-ai",
+    "name": "Sprout AI",
+    "description": {
+      "ru": "Карманный помощник по уходу за растениями: распознавание по фото, разбор состояния, рекомендации, напоминания о поливе и дневник наблюдений.",
+      "en": "A plant-care companion with photo identification, condition analysis, care suggestions, watering reminders and a progress journal."
+    },
+    "kind": "mobile",
+    "status": "live",
+    "url": "https://sproutai.crlx1q.com/",
+    "repoUrl": "https://github.com/crlx1q/sproutai",
+    "downloadUrl": "",
+    "healthUrl": "https://sproutai.crlx1q.com/api/health",
+    "monitorUptime": true,
+    "platforms": [
+      "Android"
+    ],
+    "tags": [
+      "Flutter",
+      "Gemini",
+      "Node.js",
+      "MongoDB"
+    ],
+    "rating": null,
+    "flagship": false,
+    "wide": false,
+    "nameSize": "text-2xl",
+    "descSize": "text-sm",
+    "badge": {
+      "ru": "",
+      "en": ""
+    },
+    "order": 70,
+    "uptime": null,
+    "desc": "<span class=\"lang-en\">A plant-care companion with photo identification, condition analysis, care suggestions, watering reminders and a progress journal.</span><span class=\"lang-ru\">Карманный помощник по уходу за растениями: распознавание по фото, разбор состояния, рекомендации, напоминания о поливе и дневник наблюдений.</span>"
+  },
+  {
+    "id": "detox",
+    "name": "Detox",
+    "description": {
+      "ru": "Дипломный проект о рабочих перерывах: гибкие таймеры, статистика и напоминания об отдыхе. Камера помогает учитывать присутствие пользователя у экрана.",
+      "en": "A diploma project about work breaks, with configurable timers, statistics and rest reminders. Camera tracking helps account for presence at the screen."
+    },
+    "kind": "desktop",
+    "status": "live",
+    "url": "https://crlx1q.github.io/detoxapp/",
+    "repoUrl": "https://github.com/crlx1q/detox-diploma",
+    "downloadUrl": "",
+    "healthUrl": "",
+    "monitorUptime": false,
+    "platforms": [
+      "Windows"
+    ],
+    "tags": [
+      "Python",
+      "Tkinter",
+      "OpenCV",
+      "Pystray"
+    ],
+    "rating": null,
+    "flagship": false,
+    "wide": true,
+    "nameSize": "text-3xl",
+    "descSize": "text-base",
+    "badge": {
+      "ru": "Дипломный проект",
+      "en": "Diploma project"
+    },
+    "order": 80,
+    "uptime": null,
+    "desc": "<span class=\"lang-en\">A diploma project about work breaks, with configurable timers, statistics and rest reminders. Camera tracking helps account for presence at the screen.</span><span class=\"lang-ru\">Дипломный проект о рабочих перерывах: гибкие таймеры, статистика и напоминания об отдыхе. Камера помогает учитывать присутствие пользователя у экрана.</span>"
+  },
+  {
+    "name": "FoodLensAI",
+    "desc": "<span class=\"lang-en\">A nutrition journal with food-photo analysis, meal history and an AI chat for exploring ingredients and finding recipes.</span><span class=\"lang-ru\">Дневник питания с анализом еды по фото, историей приёмов пищи и AI-чатом. Помогает разбирать состав блюд и находить рецепты.</span>",
+    "url": "https://foodlensai.crlx1q.com/",
+    "tags": [
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "AI Vision"
+    ],
+    "rating": 7.5,
+    "totalChecks": 0,
+    "successfulChecks": 0,
+    "status": "live",
+    "uptime": "100.00",
+    "flagship": false,
+    "wide": false,
+    "id": "foodlensai",
+    "description": {
+      "ru": "Дневник питания с анализом еды по фото, историей приёмов пищи и AI-чатом. Помогает разбирать состав блюд и находить рецепты.",
+      "en": "A nutrition journal with food-photo analysis, meal history and an AI chat for exploring ingredients and finding recipes."
+    },
+    "kind": "mobile",
+    "repoUrl": "https://github.com/crlx1q/Tester-FLAI",
+    "downloadUrl": "",
+    "healthUrl": "",
+    "monitorUptime": true,
+    "platforms": [
+      "Android"
+    ],
+    "nameSize": "text-2xl",
+    "descSize": "text-sm",
+    "badge": {
+      "ru": "",
+      "en": ""
+    },
+    "order": 90
+  },
+  {
+    "name": "AntiMat",
+    "desc": "<span class=\"lang-en\">An app for tracking profanity in speech, with word recognition, personal statistics and family groups with configurable rules and penalties.</span><span class=\"lang-ru\">Приложение для контроля нецензурной речи: распознавание слов, личная статистика и семейные группы с настраиваемыми правилами и штрафами.</span>",
+    "url": "https://antimat.crlx1q.com/",
+    "tags": [
+      "Flutter",
+      "Node.js",
+      "MongoDB",
+      "Speech Recognition"
+    ],
+    "rating": 8.8,
+    "totalChecks": 0,
+    "successfulChecks": 0,
+    "status": "live",
+    "uptime": "100.00",
+    "id": "antimat",
+    "description": {
+      "ru": "Приложение для контроля нецензурной речи: распознавание слов, личная статистика и семейные группы с настраиваемыми правилами и штрафами.",
+      "en": "An app for tracking profanity in speech, with word recognition, personal statistics and family groups with configurable rules and penalties."
+    },
+    "kind": "mobile",
+    "repoUrl": "https://github.com/crlx1q/antimat",
+    "downloadUrl": "",
+    "healthUrl": "",
+    "monitorUptime": true,
+    "platforms": [
+      "Android"
+    ],
+    "flagship": false,
+    "wide": false,
+    "nameSize": "text-2xl",
+    "descSize": "text-sm",
+    "badge": {
+      "ru": "",
+      "en": ""
+    },
+    "order": 100
+  },
+  {
+    "id": "draw-together",
+    "name": "DrawTogether",
+    "description": {
+      "ru": "Общий холст для рисования в реальном времени. Комнаты по коду, чат, инструменты рисования и роли участников.",
+      "en": "A shared canvas for drawing in real time, with room codes, chat, drawing tools and participant roles."
+    },
+    "kind": "web",
+    "status": "offline",
+    "url": "",
+    "repoUrl": "https://github.com/crlx1q/DrawTogether",
+    "downloadUrl": "",
+    "healthUrl": "",
+    "monitorUptime": false,
+    "platforms": [
+      "Web"
+    ],
+    "tags": [
+      "React",
+      "Node.js",
+      "Socket.IO",
+      "Canvas"
+    ],
+    "rating": null,
+    "flagship": false,
+    "wide": false,
+    "nameSize": "text-2xl",
+    "descSize": "text-sm",
+    "badge": {
+      "ru": "",
+      "en": ""
+    },
+    "order": 110,
+    "uptime": null,
+    "desc": "<span class=\"lang-en\">A shared canvas for drawing in real time, with room codes, chat, drawing tools and participant roles.</span><span class=\"lang-ru\">Общий холст для рисования в реальном времени. Комнаты по коду, чат, инструменты рисования и роли участников.</span>"
   },
   {
     "name": "Tasco",
-    "desc": "<span class=\"lang-en\">Advanced task tracker for developers and teams. Agile project management and analytics.</span><span class=\"lang-ru\">Продвинутый таск-трекер для разработчиков и команд. Гибкое управление проектами и аналитика.</span>",
-    "url": "https://tasco.crlx1q.com",
+    "desc": "<span class=\"lang-en\">A workspace for tasks, projects and notes, with a customisable interface, session management and two-factor account protection.</span><span class=\"lang-ru\">Рабочее пространство для задач, проектов и заметок. Настраиваемый интерфейс, активные сессии и двухфакторная защита аккаунта.</span>",
+    "url": "https://tasco.crlx1q.com/",
     "tags": [
-      "TypeScript",
-      "PostgreSQL",
-      "Redis"
+      "React",
+      "Node.js",
+      "MongoDB",
+      "2FA"
     ],
     "rating": 9,
     "totalChecks": 0,
@@ -49,38 +423,206 @@
     "status": "wip",
     "uptime": "0.00",
     "flagship": false,
-    "wide": false
+    "wide": false,
+    "id": "tasco",
+    "description": {
+      "ru": "Рабочее пространство для задач, проектов и заметок. Настраиваемый интерфейс, активные сессии и двухфакторная защита аккаунта.",
+      "en": "A workspace for tasks, projects and notes, with a customisable interface, session management and two-factor account protection."
+    },
+    "kind": "web",
+    "repoUrl": "https://github.com/crlx1q/ME",
+    "downloadUrl": "",
+    "healthUrl": "",
+    "monitorUptime": true,
+    "platforms": [
+      "Web"
+    ],
+    "nameSize": "text-2xl",
+    "descSize": "text-sm",
+    "badge": {
+      "ru": "",
+      "en": ""
+    },
+    "order": 120
   },
   {
-    "name": "AntiMat",
-    "desc": "<span class=\"lang-en\">Intelligent AI moderator. A bot for automatic filtering of profanity in chats.</span><span class=\"lang-ru\">Интеллектуальный AI-модератор. Бот для автоматической фильтрации ненормативной лексики в чатах.</span>",
-    "url": "https://antimat.crlx1q.com",
-    "tags": [
-      "Python",
-      "NLP",
-      "Telegram API"
+    "id": "fitlock",
+    "name": "FitLock",
+    "description": {
+      "ru": "Фитнес-приложение, в котором упражнения дают время на использование выбранных приложений. Счётчик повторений работает по камере, прогресс сохраняется в статистике.",
+      "en": "A fitness app where exercise earns time in selected apps. Camera-based repetition counting and statistics help track progress."
+    },
+    "kind": "mobile",
+    "status": "wip",
+    "url": "",
+    "repoUrl": "https://github.com/crlx1q/Fitness-CDX",
+    "downloadUrl": "",
+    "healthUrl": "",
+    "monitorUptime": false,
+    "platforms": [
+      "Android"
     ],
-    "rating": 8.8,
-    "totalChecks": 0,
-    "successfulChecks": 0,
-    "status": "live",
-    "uptime": "66.67"
-  },
-  {
-    "name": "FoodLensAI",
-    "desc": "<span class=\"lang-en\">Neural network for diet analysis. Food and ingredient recognition with instant calorie counting from a single photo.</span><span class=\"lang-ru\">Нейросеть для анализа рациона. Распознавание блюд, ингредиентов и мгновенный подсчёт калорий по одной фотографии.</span>",
-    "url": "https://foodlensai.crlx1q.com",
     "tags": [
-      "PyTorch",
-      "Computer Vision",
-      "FastAPI"
+      "Flutter",
+      "ML Kit",
+      "Hive",
+      "Android"
     ],
-    "rating": 7.5,
-    "totalChecks": 0,
-    "successfulChecks": 0,
-    "status": "live",
-    "uptime": "66.67",
+    "rating": null,
     "flagship": false,
-    "wide": false
+    "wide": false,
+    "nameSize": "text-2xl",
+    "descSize": "text-sm",
+    "badge": {
+      "ru": "",
+      "en": ""
+    },
+    "order": 130,
+    "uptime": null,
+    "desc": "<span class=\"lang-en\">A fitness app where exercise earns time in selected apps. Camera-based repetition counting and statistics help track progress.</span><span class=\"lang-ru\">Фитнес-приложение, в котором упражнения дают время на использование выбранных приложений. Счётчик повторений работает по камере, прогресс сохраняется в статистике.</span>"
+  },
+  {
+    "id": "focus-duel",
+    "name": "Focus Duel",
+    "description": {
+      "ru": "Совместные фокус-сессии и Pomodoro-дуэли. Таймеры, присутствие участников и синхронизация помогают работать вместе без лишних отвлечений.",
+      "en": "Shared focus sessions and Pomodoro duels, with timers, participant presence and real-time synchronisation for working together."
+    },
+    "kind": "mobile",
+    "status": "wip",
+    "url": "",
+    "repoUrl": "https://github.com/crlx1q/Focus-Duel",
+    "downloadUrl": "",
+    "healthUrl": "",
+    "monitorUptime": false,
+    "platforms": [
+      "Android"
+    ],
+    "tags": [
+      "Flutter",
+      "Riverpod",
+      "Socket.IO",
+      "PostgreSQL"
+    ],
+    "rating": null,
+    "flagship": false,
+    "wide": false,
+    "nameSize": "text-2xl",
+    "descSize": "text-sm",
+    "badge": {
+      "ru": "",
+      "en": ""
+    },
+    "order": 140,
+    "uptime": null,
+    "desc": "<span class=\"lang-en\">Shared focus sessions and Pomodoro duels, with timers, participant presence and real-time synchronisation for working together.</span><span class=\"lang-ru\">Совместные фокус-сессии и Pomodoro-дуэли. Таймеры, присутствие участников и синхронизация помогают работать вместе без лишних отвлечений.</span>"
+  },
+  {
+    "id": "ar-camera-translate",
+    "name": "AR Camera Translate",
+    "description": {
+      "ru": "Переводчик с камеры: распознаёт текст и размещает перевод поверх исходной надписи. Распознавание и перевод выполняются на устройстве.",
+      "en": "A camera translator that recognises text and places the translation over the original lettering, with on-device recognition and translation."
+    },
+    "kind": "mobile",
+    "status": "wip",
+    "url": "",
+    "repoUrl": "https://github.com/crlx1q/ar-camera-translate",
+    "downloadUrl": "https://github.com/crlx1q/ar-camera-translate/releases/latest",
+    "healthUrl": "",
+    "monitorUptime": false,
+    "platforms": [
+      "Android"
+    ],
+    "tags": [
+      "Flutter",
+      "ML Kit",
+      "OCR",
+      "On-device Translation"
+    ],
+    "rating": null,
+    "flagship": false,
+    "wide": false,
+    "nameSize": "text-2xl",
+    "descSize": "text-sm",
+    "badge": {
+      "ru": "",
+      "en": ""
+    },
+    "order": 150,
+    "uptime": null,
+    "desc": "<span class=\"lang-en\">A camera translator that recognises text and places the translation over the original lettering, with on-device recognition and translation.</span><span class=\"lang-ru\">Переводчик с камеры: распознаёт текст и размещает перевод поверх исходной надписи. Распознавание и перевод выполняются на устройстве.</span>"
+  },
+  {
+    "id": "admute",
+    "name": "AdMute",
+    "description": {
+      "ru": "Эксперимент с локальным распознаванием объектов в камере. Обнаруженные области можно размыть, скрыть заливкой или заменить изображением.",
+      "en": "An experiment in on-device camera object detection, with detected regions blurred, blacked out or replaced by an image."
+    },
+    "kind": "mobile",
+    "status": "wip",
+    "url": "",
+    "repoUrl": "https://github.com/crlx1q/AdMute",
+    "downloadUrl": "",
+    "healthUrl": "",
+    "monitorUptime": false,
+    "platforms": [
+      "Android"
+    ],
+    "tags": [
+      "Flutter",
+      "YOLO",
+      "TensorFlow Lite",
+      "Computer Vision"
+    ],
+    "rating": null,
+    "flagship": false,
+    "wide": false,
+    "nameSize": "text-2xl",
+    "descSize": "text-sm",
+    "badge": {
+      "ru": "",
+      "en": ""
+    },
+    "order": 160,
+    "uptime": null,
+    "desc": "<span class=\"lang-en\">An experiment in on-device camera object detection, with detected regions blurred, blacked out or replaced by an image.</span><span class=\"lang-ru\">Эксперимент с локальным распознаванием объектов в камере. Обнаруженные области можно размыть, скрыть заливкой или заменить изображением.</span>"
+  },
+  {
+    "id": "glukhub",
+    "name": "GlukHub",
+    "description": {
+      "ru": "Сервис совместного просмотра видео: каталог, комнаты по коду, синхронный плеер, чат и реакции. Управлять просмотром можно с телефона.",
+      "en": "A watch-together service with a catalogue, room codes, a synchronised player, chat and reactions, plus playback control from a phone."
+    },
+    "kind": "web",
+    "status": "wip",
+    "url": "",
+    "repoUrl": "https://github.com/crlx1q/GlukHub",
+    "downloadUrl": "",
+    "healthUrl": "",
+    "monitorUptime": false,
+    "platforms": [
+      "Web"
+    ],
+    "tags": [
+      "Node.js",
+      "WebSocket",
+      "MongoDB",
+      "HTML5 Video"
+    ],
+    "rating": null,
+    "flagship": false,
+    "wide": false,
+    "nameSize": "text-2xl",
+    "descSize": "text-sm",
+    "badge": {
+      "ru": "",
+      "en": ""
+    },
+    "order": 170,
+    "uptime": null,
+    "desc": "<span class=\"lang-en\">A watch-together service with a catalogue, room codes, a synchronised player, chat and reactions, plus playback control from a phone.</span><span class=\"lang-ru\">Сервис совместного просмотра видео: каталог, комнаты по коду, синхронный плеер, чат и реакции. Управлять просмотром можно с телефона.</span>"
   }
 ]

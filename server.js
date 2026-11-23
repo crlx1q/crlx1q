@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { pipeline } = require('stream/promises');
+const { normalizeProject, sortProjects, monitoringUrl, ProjectValidationError } = require('./src/projects');
 
 // ──────────────────────────────────────────────────────
 // SPACE-specific dependencies
@@ -606,6 +607,13 @@ if (fs.existsSync(PROJECTS_FILE)) {
     try { projects = JSON.parse(fs.readFileSync(PROJECTS_FILE, 'utf8')); } catch (e) {}
 }
 
+function saveProjects(next) {
+    const tmp = PROJECTS_FILE + '.tmp';
+    fs.writeFileSync(tmp, JSON.stringify(next, null, 2));
+    fs.renameSync(tmp, PROJECTS_FILE);
+    projects = next;
+}
+
 let uptimeDB = { cycleStart: null, projects: {} };
 function getToday() { return new Date().toISOString().slice(0, 10); }
 function loadUptimeDB() {
@@ -661,25 +669,26 @@ function checkProjectsStatus() {
         const d = Math.floor((new Date(today) - new Date(uptimeDB.cycleStart)) / 86400000);
         if (d >= UPTIME_CYCLE_DAYS) { uptimeDB = { cycleStart: today, projects: {} }; }
     }
-    const checkable = projects.filter(p => p.url && p.status !== 'wip');
+    const checkable = projects.filter(p => monitoringUrl(p));
     let pending = checkable.length;
     function onAllDone() {
-        projects.forEach(p => { if (p.status !== 'wip') p.uptime = getProjectUptime(p.name); });
+        checkable.forEach(p => { p.uptime = getProjectUptime(p.name); });
         saveUptimeDB();
         const cd = Math.floor((new Date(today) - new Date(uptimeDB.cycleStart)) / 86400000) + 1;
         console.log(`\x1b[90m  │\x1b[0m  \x1b[90m📊 Day ${cd}/${UPTIME_CYCLE_DAYS}\x1b[0m`);
         console.log(`\x1b[90m  └──────────────────────────────────────────────────\x1b[0m`);
     }
     if (pending === 0) { onAllDone(); return; }
-    projects.forEach(p => {
-        if (!p.url || p.status === 'wip') { if (p.status === 'wip') { console.log(`\x1b[90m  │\x1b[0m  \x1b[33m◐\x1b[0m [WIP]    ${p.name}`); } return; }
+    checkable.forEach(p => {
         let handled = false;
         function finish(ok, log) {
             if (handled) return; handled = true;
             recordCheck(p.name, ok); p.uptime = getProjectUptime(p.name);
             if (log) log(); if (--pending <= 0) onAllDone();
         }
-        const req = https.get(p.url, { timeout: 5000 }, (res) => {
+        const target = monitoringUrl(p);
+        const transport = target.startsWith('http:') ? http : https;
+        const req = transport.get(target, { timeout: 5000 }, (res) => {
             res.resume();
             res.on('end', () => { try { req.destroy(); } catch {} });
             if (res.statusCode >= 200 && res.statusCode < 400) { p.status = 'live'; finish(true, () => console.log(`\x1b[90m  │\x1b[0m  \x1b[32m✓\x1b[0m [LIVE]   ${p.name}`)); }
@@ -2088,20 +2097,54 @@ async function handleRequest(req, res) {
             }));
         }
         if (url === '/api/admin/projects' && method === 'POST') {
-            const body = await parseBody(req); body.id = Date.now().toString();
-            projects.push(body); fs.writeFileSync(PROJECTS_FILE, JSON.stringify(projects, null, 2));
-            res.writeHead(200, getSecurityHeaders('application/json')); return res.end(JSON.stringify(body));
+            try {
+                const body = normalizeProject(await parseBody(req), { order: (projects.length + 1) * 10 });
+                if (projects.some(p => p.name.toLowerCase() === body.name.toLowerCase())) {
+                    throw new ProjectValidationError('A project with this name already exists');
+                }
+                body.id = crypto.randomUUID();
+                saveProjects([...projects, body]);
+                res.writeHead(200, getSecurityHeaders('application/json'));
+                return res.end(JSON.stringify(body));
+            } catch (e) {
+                res.writeHead(e instanceof ProjectValidationError ? 400 : 500, getSecurityHeaders('application/json'));
+                return res.end(JSON.stringify({ error: e instanceof ProjectValidationError ? e.message : 'Could not save project' }));
+            }
         }
         if (url.startsWith('/api/admin/projects/') && method === 'PUT') {
-            const id = url.split('/').pop(); const body = await parseBody(req);
-            const idx = projects.findIndex(p => p.id === id || p.name === id);
-            if (idx !== -1) { projects[idx] = { ...projects[idx], ...body }; fs.writeFileSync(PROJECTS_FILE, JSON.stringify(projects, null, 2)); res.writeHead(200, getSecurityHeaders('application/json')); return res.end(JSON.stringify(projects[idx])); }
+            try {
+                let id;
+                try { id = decodeURIComponent(url.split('/').pop()); }
+                catch { throw new ProjectValidationError('Invalid project ID'); }
+                const idx = projects.findIndex(p => p.id === id || p.name === id);
+                if (idx === -1) {
+                    res.writeHead(404, getSecurityHeaders('application/json'));
+                    return res.end(JSON.stringify({ error: 'Project not found' }));
+                }
+                const updated = normalizeProject(await parseBody(req), projects[idx]);
+                if (projects.some((p, index) => index !== idx && p.name.toLowerCase() === updated.name.toLowerCase())) {
+                    throw new ProjectValidationError('A project with this name already exists');
+                }
+                saveProjects(projects.map((p, index) => index === idx ? updated : p));
+                res.writeHead(200, getSecurityHeaders('application/json'));
+                return res.end(JSON.stringify(updated));
+            } catch (e) {
+                res.writeHead(e instanceof ProjectValidationError ? 400 : 500, getSecurityHeaders('application/json'));
+                return res.end(JSON.stringify({ error: e instanceof ProjectValidationError ? e.message : 'Could not save project' }));
+            }
         }
         if (url.startsWith('/api/admin/projects/') && method === 'DELETE') {
-            const id = url.split('/').pop();
-            projects = projects.filter(p => p.id !== id && p.name !== id);
-            fs.writeFileSync(PROJECTS_FILE, JSON.stringify(projects, null, 2));
-            res.writeHead(200, getSecurityHeaders('application/json')); return res.end(JSON.stringify({ success: true }));
+            try {
+                let id;
+                try { id = decodeURIComponent(url.split('/').pop()); }
+                catch { throw new ProjectValidationError('Invalid project ID'); }
+                saveProjects(projects.filter(p => p.id !== id && p.name !== id));
+                res.writeHead(200, getSecurityHeaders('application/json'));
+                return res.end(JSON.stringify({ success: true }));
+            } catch (e) {
+                res.writeHead(e instanceof ProjectValidationError ? 400 : 500, getSecurityHeaders('application/json'));
+                return res.end(JSON.stringify({ error: e instanceof ProjectValidationError ? e.message : 'Could not delete project' }));
+            }
         }
         if (url === '/api/admin/articles' && method === 'POST') {
             const body = await parseBody(req); body.id = Date.now().toString();
@@ -2154,7 +2197,7 @@ async function handleRequest(req, res) {
 
     if (url === '/api/projects' && method === 'GET') {
         res.writeHead(200, getSecurityHeaders('application/json'));
-        return res.end(JSON.stringify(projects));
+        return res.end(JSON.stringify(sortProjects(projects)));
     }
 
     if (url === '/api/board' && method === 'GET') {

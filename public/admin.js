@@ -60,7 +60,7 @@ function showApp() {
 
 async function api(path, method = 'GET', body = null) {
     const opts = { method, headers: { 'Authorization': 'Bearer ' + adminToken } };
-    if (body) opts.body = JSON.stringify(body);
+    if (body) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
     const res = await fetch(path, opts);
     if (res.status === 401) { localStorage.removeItem('crlx_admin_token'); location.reload(); return; }
     return res.json();
@@ -228,35 +228,66 @@ document.getElementById('article-cover').addEventListener('paste', async (e) => 
 
 /* ── PROJECTS ──────────────────────────────── */
 let currentProjects = [];
+const projectForm = document.getElementById('project-form');
+const projectError = document.getElementById('project-error');
+
+function projectHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+}
+
+function projectDescription(project) {
+    if (project.description && typeof project.description === 'object') return project.description;
+    const doc = new DOMParser().parseFromString(project.desc || '', 'text/html');
+    const fallback = doc.body.textContent.trim();
+    return {
+        ru: doc.querySelector('.lang-ru')?.textContent.trim() || fallback,
+        en: doc.querySelector('.lang-en')?.textContent.trim() || fallback
+    };
+}
+
 async function loadProjects() {
-    const data = await fetch('/api/projects').then(r => r.json());
-    currentProjects = data;
     const tbody = document.getElementById('projects-table-body');
-    tbody.innerHTML = data.map(p => {
-        const sc = p.status === 'live' ? 'tag-g' : p.status === 'wip' ? 'tag-y' : 'tag-r';
-        return `<tr>
-            <td class="td-b">${p.name}</td>
-            <td><span class="tag ${sc}">${p.status || 'offline'}</span></td>
-            <td>${p.flagship ? '★' : '—'}</td>
-            <td class="td-r">
-                <button class="act act-e" onclick="editProject('${p.id||p.name}')">edit</button>
-                <button class="act act-d" onclick="deleteProject('${p.id||p.name}')">del</button>
-            </td>
-        </tr>`;
-    }).join('');
+    try {
+        const response = await fetch('/api/projects', { cache: 'no-store' });
+        if (!response.ok) throw new Error();
+        const data = await response.json();
+        if (!Array.isArray(data)) throw new Error();
+        currentProjects = data;
+        tbody.innerHTML = data.map((p, index) => {
+            const sc = p.status === 'live' ? 'tag-g' : p.status === 'wip' ? 'tag-y' : 'tag-r';
+            const id = projectHtml(p.id || p.name);
+            const badge = p.badge?.ru || p.badge?.en || '';
+            return `<tr>
+                <td>${projectHtml(p.order ?? (index + 1) * 10)}</td>
+                <td class="td-b">${projectHtml(p.name)}${badge ? `<span class="project-name-note">${projectHtml(badge)}</span>` : ''}</td>
+                <td>${projectHtml(p.kind || 'web')}</td>
+                <td><span class="tag ${sc}">${projectHtml(p.status || 'offline')}</span></td>
+                <td>${p.flagship ? '★' : '—'}</td>
+                <td class="td-r">
+                    <button class="act act-e" data-project-edit="${id}">edit</button>
+                    <button class="act act-d" data-project-delete="${id}">del</button>
+                </td>
+            </tr>`;
+        }).join('');
+        tbody.querySelectorAll('[data-project-edit]').forEach(btn => btn.addEventListener('click', () => editProject(btn.dataset.projectEdit)));
+        tbody.querySelectorAll('[data-project-delete]').forEach(btn => btn.addEventListener('click', () => deleteProject(btn.dataset.projectDelete)));
+    } catch {
+        tbody.innerHTML = '<tr><td colspan="6">Could not load projects. Try opening this section again.</td></tr>';
+    }
 }
 
 function openProjectModal() {
+    projectForm.reset();
     document.getElementById('project-modal').classList.add('show');
     document.getElementById('project-modal-title').textContent = 'new project';
     document.getElementById('project-id').value = '';
-    document.getElementById('project-name').value = '';
-    document.getElementById('project-url').value = '';
-    document.getElementById('project-flagship').checked = false;
-    document.getElementById('project-wide').checked = false;
-    document.getElementById('project-status').value = 'live';
-    document.getElementById('project-tags').value = '';
-    document.getElementById('project-desc').value = '';
+    document.getElementById('project-status').value = 'wip';
+    document.getElementById('project-name-size').value = 'text-2xl';
+    document.getElementById('project-desc-size').value = 'text-sm';
+    document.getElementById('project-order').value = Math.max(0, ...currentProjects.map((p, i) => p.order ?? (i + 1) * 10)) + 10;
+    projectError.classList.remove('show');
+    document.querySelector('#project-modal .m-body').scrollTop = 0;
+    document.getElementById('project-name').focus();
 }
 
 function editProject(id) {
@@ -264,35 +295,92 @@ function editProject(id) {
     if (!p) return;
     openProjectModal();
     document.getElementById('project-modal-title').textContent = 'edit project';
-    document.getElementById('project-id').value = p.id || p.name;
-    document.getElementById('project-name').value = p.name || '';
-    document.getElementById('project-url').value = p.url || '';
+    const description = projectDescription(p);
+    const fields = {
+        'project-id': p.id || p.name,
+        'project-name': p.name,
+        'project-kind': p.kind || 'web',
+        'project-url': p.url,
+        'project-repo-url': p.repoUrl,
+        'project-download-url': p.downloadUrl,
+        'project-health-url': p.healthUrl,
+        'project-order': p.order ?? (currentProjects.indexOf(p) + 1) * 10,
+        'project-rating': p.rating,
+        'project-status': p.status || 'wip',
+        'project-tags': (p.tags || []).join(', '),
+        'project-platforms': (p.platforms || []).join(', '),
+        'project-desc-ru': description.ru,
+        'project-desc-en': description.en,
+        'project-badge-ru': p.badge?.ru,
+        'project-badge-en': p.badge?.en,
+        'project-name-size': p.nameSize || 'text-2xl',
+        'project-desc-size': p.descSize || 'text-sm'
+    };
+    Object.entries(fields).forEach(([field, value]) => { document.getElementById(field).value = value ?? ''; });
     document.getElementById('project-flagship').checked = !!p.flagship;
     document.getElementById('project-wide').checked = !!p.wide;
-    document.getElementById('project-status').value = p.status || 'offline';
-    document.getElementById('project-tags').value = (p.tags || []).join(', ');
-    document.getElementById('project-desc').value = p.desc || '';
+    document.getElementById('project-monitor').checked = p.monitorUptime !== false && !!(p.healthUrl || p.url);
 }
 
 async function saveProject() {
-    const id = document.getElementById('project-id').value;
+    projectError.classList.remove('show');
+    const value = id => document.getElementById(id).value.trim();
+    for (const id of ['project-url', 'project-repo-url', 'project-download-url', 'project-health-url']) {
+        const field = document.getElementById(id);
+        if (field.value.trim() && !/^[a-z][a-z\d+.-]*:/i.test(field.value.trim())) field.value = 'https://' + field.value.trim();
+    }
+    if (!projectForm.reportValidity()) return;
+    if (!value('project-desc-ru') && !value('project-desc-en')) {
+        projectError.textContent = 'Добавь описание хотя бы на одном языке.';
+        projectError.classList.add('show');
+        document.getElementById('project-desc-ru').focus();
+        return;
+    }
+    const commaList = id => [...new Set(value(id).split(',').map(s => s.trim()).filter(Boolean))];
+    const id = value('project-id');
     const payload = {
-        name: document.getElementById('project-name').value,
-        url: document.getElementById('project-url').value,
+        name: value('project-name'),
+        kind: value('project-kind'),
+        url: value('project-url'),
+        repoUrl: value('project-repo-url'),
+        downloadUrl: value('project-download-url'),
+        healthUrl: value('project-health-url'),
+        order: Number(value('project-order')),
+        rating: value('project-rating') === '' ? null : Number(value('project-rating')),
         flagship: document.getElementById('project-flagship').checked,
         wide: document.getElementById('project-wide').checked,
-        status: document.getElementById('project-status').value,
-        tags: document.getElementById('project-tags').value.split(',').map(x => x.trim()).filter(Boolean),
-        desc: document.getElementById('project-desc').value
+        monitorUptime: document.getElementById('project-monitor').checked,
+        status: value('project-status'),
+        tags: commaList('project-tags'),
+        platforms: commaList('project-platforms'),
+        description: { ru: value('project-desc-ru'), en: value('project-desc-en') },
+        badge: { ru: value('project-badge-ru'), en: value('project-badge-en') },
+        nameSize: value('project-name-size'),
+        descSize: value('project-desc-size')
     };
-    if (id) await api('/api/admin/projects/' + id, 'PUT', payload);
-    else await api('/api/admin/projects', 'POST', payload);
-    closeModal('project-modal');
-    loadProjects();
+    const button = document.getElementById('project-save');
+    button.disabled = true;
+    button.textContent = 'saving…';
+    try {
+        const saved = await api(id ? '/api/admin/projects/' + encodeURIComponent(id) : '/api/admin/projects', id ? 'PUT' : 'POST', payload);
+        if (!saved || saved.error) throw new Error(saved?.error || 'Could not save project');
+        closeModal('project-modal');
+        await loadProjects();
+    } catch (error) {
+        projectError.textContent = error.message || 'Could not save project';
+        projectError.classList.add('show');
+        projectError.scrollIntoView({ block: 'nearest' });
+    } finally {
+        button.disabled = false;
+        button.textContent = 'save';
+    }
 }
 
+projectForm.addEventListener('submit', e => { e.preventDefault(); saveProject(); });
+projectForm.addEventListener('input', () => projectError.classList.remove('show'));
+
 async function deleteProject(id) {
-    if (confirm('Delete project?')) { await api('/api/admin/projects/' + id, 'DELETE'); loadProjects(); }
+    if (confirm('Delete project?')) { await api('/api/admin/projects/' + encodeURIComponent(id), 'DELETE'); loadProjects(); }
 }
 
 /* ── BOARD ─────────────────────────────────── */

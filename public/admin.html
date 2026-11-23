@@ -417,6 +417,13 @@
             animation: fadeUp 0.25s ease;
         }
         .modal-s { max-width: 600px; }
+        .project-form { display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden; }
+        .project-section { padding-top:16px;border-top:1px solid var(--border);font:11px 'JetBrains Mono',monospace;color:var(--muted); }
+        .project-help { font-size:12px;line-height:1.6;color:var(--dim); }
+        .project-options { display:flex;flex-wrap:wrap;gap:16px 24px; }
+        .project-error { display:none;color:#f87171;font-size:13px;line-height:1.5; }
+        .project-error.show { display:block; }
+        .project-name-note { display:block;margin-top:4px;color:var(--dim);font-size:11px;font-weight:400; }
 
         .m-head {
             display: flex; align-items: center; justify-content: space-between;
@@ -604,7 +611,7 @@
                 <button class="btn btn-w" onclick="openProjectModal()">+ new</button>
             </div>
             <div class="tbl-wrap">
-                <table class="tbl"><thead><tr><th>name</th><th>status</th><th>flag</th><th>actions</th></tr></thead>
+                <table class="tbl"><thead><tr><th>order</th><th>name</th><th>type</th><th>status</th><th>flag</th><th>actions</th></tr></thead>
                 <tbody id="projects-table-body"></tbody></table>
             </div>
         </div>
@@ -690,33 +697,61 @@
 
 <!-- ═══ PROJECT MODAL ═══ -->
 <div id="project-modal" class="modal-bg">
-    <div class="modal modal-s">
+    <div class="modal">
         <div class="m-head">
             <h2 id="project-modal-title">new project</h2>
             <button class="m-x" onclick="closeModal('project-modal')">&times;</button>
         </div>
+        <form id="project-form" class="project-form" novalidate>
         <div class="m-body">
             <input type="hidden" id="project-id">
             <div class="f-row">
-                <div class="f-g"><label class="f-l">name</label><input type="text" id="project-name" class="f-i"></div>
-                <div class="f-g"><label class="f-l">url</label><input type="text" id="project-url" class="f-i"></div>
+                <div class="f-g"><label for="project-name" class="f-l">name</label><input type="text" id="project-name" class="f-i" maxlength="120" required></div>
+                <div class="f-g"><label for="project-kind" class="f-l">project type</label><select id="project-kind" class="f-i"><option value="web">Website / service</option><option value="mobile">Mobile app</option><option value="desktop">Desktop app</option><option value="game">Game</option><option value="bot">Bot</option><option value="other">Other</option></select></div>
             </div>
-            <div style="display:flex;gap:20px;align-items:center;">
+            <div class="f-row">
+                <div class="f-g"><label for="project-status" class="f-l">status</label><select id="project-status" class="f-i"><option value="live">Live / available</option><option value="offline">Offline</option><option value="wip">Work in progress</option></select></div>
+                <div class="f-g"><label for="project-order" class="f-l">display order</label><input id="project-order" type="number" min="0" max="99999" step="1" class="f-i" required></div>
+            </div>
+            <div class="project-section">Descriptions</div>
+            <div class="f-row">
+                <div class="f-g"><label for="project-desc-ru" class="f-l">description — ru</label><textarea id="project-desc-ru" class="f-i" rows="4" maxlength="4000"></textarea></div>
+                <div class="f-g"><label for="project-desc-en" class="f-l">description — en</label><textarea id="project-desc-en" class="f-i" rows="4" maxlength="4000"></textarea></div>
+            </div>
+            <div class="f-row">
+                <div class="f-g"><label for="project-tags" class="f-l">technology tags — comma separated</label><input type="text" id="project-tags" class="f-i" placeholder="Flutter, Node.js, MongoDB"></div>
+                <div class="f-g"><label for="project-platforms" class="f-l">platforms — comma separated</label><input type="text" id="project-platforms" class="f-i" placeholder="Android, Windows, Web"></div>
+            </div>
+            <div class="project-section">Links</div>
+            <div class="f-row">
+                <div class="f-g"><label for="project-url" class="f-l">website / demo</label><input type="url" id="project-url" class="f-i" placeholder="https://project.example.com"></div>
+                <div class="f-g"><label for="project-repo-url" class="f-l">public source repository</label><input type="url" id="project-repo-url" class="f-i" placeholder="https://github.com/owner/repo"></div>
+            </div>
+            <div class="f-g"><label for="project-download-url" class="f-l">download / releases</label><input type="url" id="project-download-url" class="f-i" placeholder="https://..."></div>
+            <div class="project-section">Card appearance</div>
+            <div class="project-options">
                 <label class="f-chk"><input type="checkbox" id="project-flagship"> flagship</label>
                 <label class="f-chk"><input type="checkbox" id="project-wide"> wide card</label>
             </div>
             <div class="f-row">
-                <div class="f-g"><label class="f-l">status</label>
-                    <select id="project-status" class="f-i"><option value="live">live</option><option value="offline">offline</option><option value="wip">wip</option></select>
-                </div>
-                <div class="f-g"><label class="f-l">tags</label><input type="text" id="project-tags" class="f-i"></div>
+                <div class="f-g"><label for="project-name-size" class="f-l">title size</label><select id="project-name-size" class="f-i"><option value="text-xl">Small</option><option value="text-2xl">Standard</option><option value="text-3xl">Large</option><option value="text-4xl tracking-tighter">Display</option></select></div>
+                <div class="f-g"><label for="project-desc-size" class="f-l">description size</label><select id="project-desc-size" class="f-i"><option value="text-xs">Small</option><option value="text-sm">Standard</option><option value="text-base">Medium</option><option value="text-lg">Large</option></select></div>
             </div>
-            <div class="f-g"><label class="f-l">description (html)</label><textarea id="project-desc" class="f-i tall"></textarea></div>
+            <div class="f-row">
+                <div class="f-g"><label for="project-badge-ru" class="f-l">optional label — ru</label><input id="project-badge-ru" class="f-i" maxlength="80" placeholder="Дипломный проект"></div>
+                <div class="f-g"><label for="project-badge-en" class="f-l">optional label — en</label><input id="project-badge-en" class="f-i" maxlength="80" placeholder="Diploma project"></div>
+            </div>
+            <div class="f-g"><label for="project-rating" class="f-l">optional rating — 0 to 10</label><input type="number" id="project-rating" class="f-i" min="0" max="10" step="0.1"><span class="project-help">Оставь пустым, чтобы скрыть оценку.</span></div>
+            <div class="project-section">Website availability</div>
+            <label class="f-chk"><input type="checkbox" id="project-monitor"> track website availability</label>
+            <div class="f-g"><label for="project-health-url" class="f-l">health check url — optional</label><input type="url" id="project-health-url" class="f-i" placeholder="https://project.example.com/api/health"><span class="project-help">Без этого поля проверяется сайт. Для локального приложения мониторинг можно выключить. WIP остаётся WIP независимо от ответа сервера.</span></div>
+            <div id="project-error" class="project-error" role="alert"></div>
         </div>
         <div class="m-foot">
-            <button class="btn btn-o" onclick="closeModal('project-modal')">cancel</button>
-            <button class="btn btn-w" onclick="saveProject()">save</button>
+            <button type="button" class="btn btn-o" onclick="closeModal('project-modal')">cancel</button>
+            <button type="submit" id="project-save" class="btn btn-w">save</button>
         </div>
+        </form>
     </div>
 </div>
 

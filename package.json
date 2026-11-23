@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",
+    "test:projects": "node --test test/projects.test.js test/projects-api.test.js",
     "build:css": "npx tailwindcss -i src/input.css -o public/styles.css --minify",
     "watch:css": "npx tailwindcss -i src/input.css -o public/styles.css --watch"
   },

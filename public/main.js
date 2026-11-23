@@ -568,66 +568,88 @@
         // PROJECTS
         // ============================================================
         const grid = document.getElementById('projects-grid');
+        let portfolioProjects = [];
+        const projectText = value => String(value ?? '').replace(/[&<>"']/g,
+            c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+        const projectLanguage = (ru, en) => `<span class="lang-ru">${projectText(ru)}</span><span class="lang-en">${projectText(en)}</span>`;
+        function projectURL(value) {
+            try { const url = new URL(value); return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password ? url.href : ''; }
+            catch { return ''; }
+        }
+        function localizedProjectDescription(p) {
+            if (p.description && typeof p.description === 'object') {
+                return { ru: p.description.ru || p.description.en || '', en: p.description.en || p.description.ru || '' };
+            }
+            const doc = new DOMParser().parseFromString(p.desc || '', 'text/html');
+            const plain = doc.body.textContent.trim();
+            return { ru: doc.querySelector('.lang-ru')?.textContent.trim() || plain, en: doc.querySelector('.lang-en')?.textContent.trim() || plain };
+        }
+        function projectLinks(p) {
+            const website = projectURL(p.url), source = projectURL(p.repoUrl), download = projectURL(p.downloadUrl);
+            const links = [];
+            const add = (url, label, primary = false) => {
+                if (url && !links.some(link => link.url === url)) links.push({ url, label, primary });
+            };
+            const activeWebsite = website && (p.status !== 'offline' || !source);
+            if (activeWebsite) add(website, projectText(new URL(website).hostname.replace(/^www\./, '')) + ' <span aria-hidden="true">↗</span>', true);
+            add(source, 'GitHub', !activeWebsite);
+            add(download, projectLanguage('Скачать', 'Download') + ' <span aria-hidden="true">↓</span>', !website && !source);
+            return links;
+        }
         function buildCard(p) {
-            const a = document.createElement('a');
-            a.href = p.url || '#'; a.target = '_blank'; a.rel = 'noopener';
-            const statusHTML = p.status ? `<span class="card-status ${p.status}">${p.status === 'live' ? 'Live' : (p.status === 'offline' ? 'Offline' : 'WIP')}</span>` : '';
-            const tagsHTML = p.tags && p.tags.length ? `<div class="card-tags mt-4">${p.tags.map(t => `<span class="card-tag">${t}</span>`).join('')}</div>` : '';
-            
-            const isLive = p.status === 'live';
-            const metricsHTML = `
-                <div class="flex items-center gap-5 mt-5 font-mono text-[10px] text-gray-400 uppercase tracking-widest border-t border-gray-800 pt-4">
-                    <span class="flex items-center gap-1.5" title="Score">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-500"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-                        ${p.rating}/10
-                    </span>
-                    <span class="flex items-center gap-1.5" title="Server Availability">
-                        <span class="relative flex h-2 w-2">
-                            <span class="${isLive ? 'animate-ping' : 'hidden'} absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75 color-dot-green"></span>
-                            <span class="relative inline-flex rounded-full h-2 w-2 ${isLive ? 'bg-green-500 color-dot-green' : 'bg-yellow-500 color-dot-yellow'}"></span>
-                        </span>
-                        ${isLive ? p.uptime + '%' : 'Offline'}
-                    </span>
+            const card = document.createElement('article');
+            const status = ['live', 'offline', 'wip'].includes(p.status) ? p.status : 'wip';
+            const availableApp = status === 'live' && p.monitorUptime === false && p.kind !== 'web';
+            const statusLabel = availableApp ? projectLanguage('Доступен', 'Available') : (status === 'live' ? 'Live' : status === 'offline' ? 'Offline' : 'WIP');
+            const statusHTML = `<span class="card-status ${status}">${statusLabel}</span>`;
+            const tagsHTML = Array.isArray(p.tags) && p.tags.length ? `<div class="card-tags">${p.tags.map(t => `<span class="card-tag">${projectText(t)}</span>`).join('')}</div>` : '';
+            const description = localizedProjectDescription(p);
+            const links = projectLinks(p);
+            const primary = links[0];
+            const hasRating = p.rating !== null && p.rating !== undefined && p.rating !== '' && Number.isFinite(Number(p.rating)) && Number(p.rating) >= 0 && Number(p.rating) <= 10;
+            const hasUptime = p.monitorUptime !== false && status !== 'wip' && (p.healthUrl || p.url) && p.uptime !== null && p.uptime !== undefined && p.uptime !== '' && Number.isFinite(Number(p.uptime));
+            const metrics = [];
+            if (hasRating) metrics.push(`<span class="project-metric" title="Score"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3"/></svg>${projectText(p.rating)}/10</span>`);
+            if (hasUptime) metrics.push(`<span class="project-metric" title="${document.documentElement.lang === 'ru' ? 'Доступность сайта за период наблюдения' : 'Website availability over the observation period'}"><span class="project-health-dot ${status === 'live' ? 'online color-dot-green' : 'color-dot-yellow'}" aria-hidden="true"></span>${projectText(p.uptime)}%</span>`);
+            const metricsHTML = metrics.length ? `<div class="project-metrics">${metrics.join('')}</div>` : '';
+            const platforms = Array.isArray(p.platforms) ? p.platforms.map(projectText).join(' / ') : '';
+            const badge = p.badge && (p.badge.ru || p.badge.en) ? `<span class="project-label">${projectLanguage(p.badge.ru || p.badge.en, p.badge.en || p.badge.ru)}</span>` : '';
+            const context = badge || platforms ? `<div class="project-context">${badge}${platforms ? `<span>${platforms}</span>` : ''}</div>` : '';
+            const nameSizes = ['text-xl', 'text-2xl', 'text-3xl', 'text-4xl tracking-tighter'];
+            const descSizes = ['text-xs', 'text-sm', 'text-base', 'text-lg'];
+            const nameSize = nameSizes.includes(p.nameSize) ? p.nameSize : 'text-2xl';
+            const descSize = descSizes.includes(p.descSize) ? p.descSize : 'text-sm';
+            const content = `
+                <div class="project-title-row">
+                    <h4 class="font-mono ${nameSize} font-bold text-white">${projectText(p.name)}</h4>
+                    <div class="project-statuses">${statusHTML}${p.flagship ? '<span class="project-flagship">Flagship</span>' : ''}</div>
                 </div>
-            `;
-
-            a.className = `project-card p-8 flex flex-col justify-between group fade-up ${p.flagship ? 'uma-badge' : ''} ${p.wide ? 'md:col-span-2' : ''}`;
-            a.innerHTML = `
-                <span class="glow"></span>
-                <div>
-                    <div class="flex justify-between items-start mb-4">
-                        <h4 class="font-mono ${p.nameSize || 'text-2xl'} font-bold text-white">${p.name}</h4>
-                        <div class="flex items-center gap-2 ml-2 shrink-0">
-                            ${statusHTML}
-                            ${p.flagship ? '<span class="text-xs font-mono bg-white text-black px-2 py-1 rounded uppercase tracking-wider font-bold" style="text-shadow: none; box-shadow: none;">Flagship</span>' : ''}
-                        </div>
-                    </div>
-                    <p class="text-gray-400 ${p.descSize || 'text-sm'} leading-relaxed">${p.desc}</p>
-                    ${metricsHTML}
-                    ${tagsHTML}
-                </div>
-                <div class="flex items-center justify-between mt-6 pt-4">
-                    <span class="font-mono text-xs text-gray-500 group-hover:text-white transition-colors">${p.url ? p.url.replace('https://', '') : ''}</span>
-                    <span class="font-mono text-white opacity-0 group-hover:opacity-100 transition-opacity">-&gt;</span>
-                </div>`;
-            return a;
+                ${context}
+                <p class="project-description ${descSize}">${projectLanguage(description.ru, description.en)}</p>
+                ${metricsHTML}${tagsHTML}`;
+            card.className = `project-card p-8 flex flex-col justify-between group fade-up ${p.flagship ? 'uma-badge' : ''} ${p.wide ? 'md:col-span-2' : ''}`;
+            card.dataset.projectId = p.id || p.name;
+            card.innerHTML = `<span class="glow"></span>` +
+                (primary ? `<a class="project-main" href="${projectText(primary.url)}" target="_blank" rel="noopener noreferrer" aria-label="${projectText(p.name)}">${content}</a>` : `<div class="project-main">${content}</div>`) +
+                (links.length ? `<nav class="project-links" aria-label="${projectText(p.name)} links">${links.map(link => `<a class="project-link${link.primary ? ' primary' : ''}" href="${projectText(link.url)}" target="_blank" rel="noopener noreferrer">${link.label}</a>`).join('')}</nav>` : '');
+            return card;
         }
 
         if (grid) {
             fetch('/api/projects', { cache: 'no-store' })
-                .then(res => res.json())
+                .then(res => { if (!res.ok) throw new Error('Could not load projects'); return res.json(); })
                 .then(data => {
                     if (Array.isArray(data)) {
-                        data.forEach(p => {
-                            const card = buildCard(p);
-                            grid.appendChild(card);
-                            setTimeout(() => card.classList.add('visible'), 50);
-                        });
+                        portfolioProjects = data.map((p, index) => ({ p, order: Number.isFinite(p.order) ? p.order : (index + 1) * 10 }))
+                            .sort((a, b) => a.order - b.order).map(entry => entry.p);
+                        grid.replaceChildren(...portfolioProjects.map(p => buildCard(p)));
+                        requestAnimationFrame(() => grid.querySelectorAll('.project-card').forEach(card => card.classList.add('visible')));
+                        const count = document.getElementById('projects-count');
+                        if (count) { count.dataset.count = portfolioProjects.length; count.textContent = portfolioProjects.length; }
                     }
                 })
                 .catch(console.error);
         }
-
 
         // ============================================================
         // CORE: SCROLL, CURSOR, BG, ASCII, TERMINAL + GLITCH BACKGROUND
@@ -984,7 +1006,7 @@
             });
         }
 
-        const statIO = new IntersectionObserver((entries, obs) => { entries.forEach(entry => { if (!entry.isIntersecting) return; const el = entry.target, target = parseFloat(el.dataset.count) || 0, suffix = el.dataset.suffix || '', duration = 1400, start = performance.now(); function step(now) { const t = Math.min(1, (now - start) / duration), eased = 1 - Math.pow(1 - t, 3), val = target >= 100 ? Math.round(target * eased) : (target * eased).toFixed(0); el.textContent = val + suffix; if (t < 1) requestAnimationFrame(step); else el.textContent = target + suffix; } requestAnimationFrame(step); obs.unobserve(el); }); }, { threshold: 0.4 }); document.querySelectorAll('.stat-num').forEach(el => statIO.observe(el));
+        const statIO = new IntersectionObserver((entries, obs) => { entries.forEach(entry => { if (!entry.isIntersecting) return; const el = entry.target, target = parseFloat(el.dataset.count) || 0, suffix = el.dataset.suffix || '', duration = 1400, start = performance.now(); function step(now) { const t = Math.min(1, (now - start) / duration), eased = 1 - Math.pow(1 - t, 3), val = target >= 100 ? Math.round(target * eased) : (target * eased).toFixed(0); el.textContent = val + suffix; if (t < 1) requestAnimationFrame(step); else el.textContent = target + suffix; } requestAnimationFrame(step); obs.unobserve(el); }); }, { threshold: 0.4 }); document.querySelectorAll('.stat-num:not(#projects-count)').forEach(el => statIO.observe(el));
 
         // ============================================================
         // TERMINAL COMMAND PARSER
@@ -1010,7 +1032,7 @@
             help: () => 'Available commands:\n  help       — this help\n  about      — about me\n  ls         — list project files\n  projects   — list projects\n  stack      — tech stack\n  contact    — reach me\n  social     — social links\n  blog       — notes section\n  board      — public board\n  theme      — toggle light/dark\n  debug      — toggle performance monitor\n  system     — system profile\n  profile    — alias for system\n  quality    — set render quality (auto/full/eco)\n  motion     — motion preference status\n  matrix     — surprise\n  clear      — clear log\n  exit       — close terminal',
             about: () => document.documentElement.lang === 'ru' ? 'CRLX1Q — Software Developer.\nМасштабируемая архитектура, нейросети, эстетичные интерфейсы.' : 'CRLX1Q — Software Developer.\nScalable architecture, neural networks, aesthetic interfaces.',
             ls: () => '  ./\n  ├── server.js\n  ├── index.html\n  ├── package.json\n  ├── README.md\n  └── projects/\n      ├── uma/\n      ├── aistudymate/\n      ├── tasco/\n      ├── antimat/\n      └── foodlensai/',
-            projects: () => 'UMA          → uma.crlx1q.com      (' + (document.documentElement.lang === 'ru' ? 'флагман' : 'flagship') + ')\nAiStudyMate  → aistudymate.crlx1q.com\nTasco        → tasco.crlx1q.com\nAntiMat      → antimat.crlx1q.com\nFoodLensAI   → foodlensai.crlx1q.com',
+            projects: () => portfolioProjects.length ? portfolioProjects.map(p => projectText(p.name) + ' → ' + projectText(p.url || p.downloadUrl || p.repoUrl || '—') + ' [' + projectText(p.status || 'wip') + ']').join('\n') : 'Projects are loading…',
             stack: () => 'TypeScript · React · Next.js · Node · Go · Python · PyTorch · PostgreSQL · Redis · Docker · K8s · Rust · WebGL · gRPC · Tailwind',
             contact: () => 'Email: contact@crlx1q.com',
             social: () => '[ GitHub: github.com/crlx1q ] [ Telegram: t.me/Alisheruy ] [ Email: contact@crlx1q.com ]',
