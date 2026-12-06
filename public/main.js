@@ -596,12 +596,15 @@
             add(download, projectLanguage('Скачать', 'Download') + ' <span aria-hidden="true">↓</span>', !website && !source);
             return links;
         }
-        function buildCard(p) {
-            const card = document.createElement('article');
+        function projectStatus(p) {
             const status = ['live', 'offline', 'wip'].includes(p.status) ? p.status : 'wip';
             const availableApp = status === 'live' && p.monitorUptime === false && p.kind !== 'web';
-            const statusLabel = availableApp ? projectLanguage('Доступен', 'Available') : (status === 'live' ? 'Live' : status === 'offline' ? 'Offline' : 'WIP');
-            const statusHTML = `<span class="card-status ${status}">${statusLabel}</span>`;
+            const label = availableApp ? projectLanguage('Доступен', 'Available') : (status === 'live' ? 'Live' : status === 'offline' ? 'Offline' : 'WIP');
+            return { status, html: `<span class="card-status ${status}">${label}</span>` };
+        }
+        function buildCard(p, detail = false) {
+            const card = document.createElement('article');
+            const { status, html: statusHTML } = projectStatus(p);
             const tagsHTML = Array.isArray(p.tags) && p.tags.length ? `<div class="card-tags">${p.tags.map(t => `<span class="card-tag">${projectText(t)}</span>`).join('')}</div>` : '';
             const description = localizedProjectDescription(p);
             const links = projectLinks(p);
@@ -627,10 +630,11 @@
                 ${context}
                 <p class="project-description ${descSize}">${projectLanguage(description.ru, description.en)}</p>
                 ${metricsHTML}${tagsHTML}`;
-            card.className = `project-card p-8 flex flex-col justify-between group fade-up ${p.flagship ? 'uma-badge' : ''} ${p.wide ? 'md:col-span-2' : ''}`;
+            card.className = detail ? 'project-detail-card' :
+                `project-card p-8 flex flex-col justify-between group fade-up ${p.flagship ? 'uma-badge' : ''} ${p.wide ? 'md:col-span-2' : ''}`;
             card.dataset.projectId = p.id || p.name;
-            card.innerHTML = `<span class="glow"></span>` +
-                (primary ? `<a class="project-main" href="${projectText(primary.url)}" target="_blank" rel="noopener noreferrer" aria-label="${projectText(p.name)}">${content}</a>` : `<div class="project-main">${content}</div>`) +
+            card.innerHTML = (detail ? '' : '<span class="glow"></span>') +
+                (primary && !detail ? `<a class="project-main" href="${projectText(primary.url)}" target="_blank" rel="noopener noreferrer" aria-label="${projectText(p.name)}">${content}</a>` : `<div class="project-main">${content}</div>`) +
                 (links.length ? `<nav class="project-links" aria-label="${projectText(p.name)} links">${links.map(link => `<a class="project-link${link.primary ? ' primary' : ''}" href="${projectText(link.url)}" target="_blank" rel="noopener noreferrer">${link.label}</a>`).join('')}</nav>` : '');
             return card;
         }
@@ -646,6 +650,7 @@
                         requestAnimationFrame(() => grid.querySelectorAll('.project-card').forEach(card => card.classList.add('visible')));
                         const count = document.getElementById('projects-count');
                         if (count) { count.dataset.count = portfolioProjects.length; count.textContent = portfolioProjects.length; }
+                        window.initProjectViews?.(portfolioProjects, buildCard, projectStatus);
                     }
                 })
                 .catch(console.error);

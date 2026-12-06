@@ -66,6 +66,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;300;400;700;800&family=Space+Grotesk:wght@300;400;600&family=Major+Mono+Display&family=Share+Tech+Mono&family=Onest:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/project-views.css">
     <style>
         html { background-color: #030303; transition: filter 0.55s ease; will-change: filter; }
         
@@ -1295,15 +1296,59 @@
 
     <!-- Projects Section -->
     <section id="projects" class="py-24 px-6 md:px-12 max-w-7xl mx-auto z-10 relative">
-        <div class="mb-16 fade-up">
+        <div class="mb-10 fade-up">
             <h3 class="font-display text-3xl font-bold uppercase tracking-tight flex items-center gap-4">
                 <span class="text-gray-600">/</span> <span class="lang-en">projects</span><span class="lang-ru">проекты</span>
                 <div class="h-px bg-gray-800 flex-grow ml-4"></div>
             </h3>
         </div>
 
+        <div id="project-view-controls" class="project-view-controls" hidden>
+            <span class="project-view-path" aria-hidden="true">~/projects</span>
+            <div class="project-view-options">
+                <button type="button" data-project-view="grid" aria-controls="projects-grid" aria-pressed="true">
+                    <span class="project-view-icon" aria-hidden="true">▦</span><span class="lang-ru">Сетка</span><span class="lang-en">Grid</span>
+                </button>
+                <button type="button" data-project-view="orbit" aria-controls="projects-orbit" aria-pressed="false">
+                    <span class="project-view-icon" aria-hidden="true">◎</span><span class="lang-ru">Орбита</span><span class="lang-en">Orbit</span>
+                </button>
+                <button type="button" data-project-view="index" aria-controls="projects-index" aria-pressed="false">
+                    <span class="project-view-icon" aria-hidden="true">≡</span><span class="lang-ru">Индекс</span><span class="lang-en">Index</span>
+                </button>
+            </div>
+        </div>
         <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <!-- rendered by JS from PROJECTS array below -->
+        </div>
+        <div id="projects-orbit" class="projects-orbit" hidden>
+            <div class="project-orbit-stage">
+                <canvas aria-hidden="true"></canvas>
+                <div class="project-orbit-nodes"></div>
+                <div class="project-orbit-mobile-marker" aria-hidden="true">CRL.X1Q()</div>
+            </div>
+            <div class="project-orbit-detail"></div>
+            <div class="project-orbit-legend">
+                <span><i></i><span class="lang-ru">Общий стек</span><span class="lang-en">Shared stack</span></span>
+                <span class="project-orbit-hint"><span class="lang-ru">Выбери проект на орбите</span><span class="lang-en">Select a project on the orbit</span></span>
+                <div class="project-orbit-pages" hidden>
+                    <button type="button" class="project-orbit-prev"><span class="sr-only lang-ru">Предыдущая страница</span><span class="sr-only lang-en">Previous page</span><span aria-hidden="true">←</span></button>
+                    <output></output>
+                    <button type="button" class="project-orbit-next"><span class="sr-only lang-ru">Следующая страница</span><span class="sr-only lang-en">Next page</span><span aria-hidden="true">→</span></button>
+                </div>
+            </div>
+        </div>
+        <div id="projects-index" class="projects-index" hidden>
+            <div class="project-index-browser">
+                <div class="project-index-search">
+                    <span aria-hidden="true">$</span>
+                    <label class="sr-only" for="project-index-query"><span class="lang-ru">Поиск проектов</span><span class="lang-en">Search projects</span></label>
+                    <input type="search" id="project-index-query" autocomplete="off" spellcheck="false">
+                    <output for="project-index-query"></output>
+                </div>
+                <div class="project-index-list"></div>
+                <p class="project-index-empty" hidden><span class="lang-ru">Проекты не найдены</span><span class="lang-en">No matching projects</span></p>
+            </div>
+            <div class="project-index-detail"></div>
         </div>
     </section>
 
@@ -1394,6 +1439,7 @@
     <!-- SPA: Board Page -->
     
 
-    <script src="/main.js"></script>
+    <script src="/project-views.js"></script>
+    <script src="/main.js?v=project-views"></script>
 </body>
 </html>
