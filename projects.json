@@ -187,6 +187,42 @@
     "desc": "<span class=\"lang-en\">A weather overlay for the Windows desktop. Snow settles on window edges and falls when you move them. Switch to rain, falling leaves or cherry blossoms whenever you like. Clicks pass through the overlay, and the app runs without installation.</span><span class=\"lang-ru\">Погода на рабочем столе Windows. Снег ложится на края окон и осыпается при их перемещении. Можно включить дождь, листопад или цветение сакуры. Слой пропускает клики, а приложение запускается без установки.</span>"
   },
   {
+    "id": "oil",
+    "uptime": null,
+    "name": "Oil",
+    "kind": "desktop",
+    "status": "live",
+    "url": "",
+    "repoUrl": "",
+    "downloadUrl": "",
+    "healthUrl": "",
+    "flagship": false,
+    "wide": false,
+    "monitorUptime": false,
+    "tags": [
+      "C++17",
+      "Win32",
+      "Whisper",
+      "Gemini"
+    ],
+    "platforms": [
+      "Windows 10 / 11 (x64)"
+    ],
+    "badge": {
+      "ru": "Закрытый релиз",
+      "en": "Private release"
+    },
+    "nameSize": "text-2xl",
+    "descSize": "text-sm",
+    "rating": null,
+    "order": 46,
+    "description": {
+      "ru": "ИИ-ассистент для Windows с анимированным точечным лицом. Принимает голосовые и текстовые команды, распознаёт речь на компьютере и умеет работать с открытыми окнами.",
+      "en": "A Windows AI assistant with an animated dot-matrix face. It accepts voice and text commands, transcribes speech locally and can interact with open windows."
+    },
+    "desc": "<span class=\"lang-en\">A Windows AI assistant with an animated dot-matrix face. It accepts voice and text commands, transcribes speech locally and can interact with open windows.</span><span class=\"lang-ru\">ИИ-ассистент для Windows с анимированным точечным лицом. Принимает голосовые и текстовые команды, распознаёт речь на компьютере и умеет работать с открытыми окнами.</span>"
+  },
+  {
     "id": "walkguard",
     "name": "WalkGuard",
     "description": {
