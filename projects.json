@@ -152,11 +152,46 @@
     "order": 40
   },
   {
+    "id": "floevale",
+    "uptime": null,
+    "name": "Floevale",
+    "kind": "desktop",
+    "status": "live",
+    "url": "",
+    "repoUrl": "https://github.com/crlx1q/Floevale",
+    "downloadUrl": "https://raw.githubusercontent.com/crlx1q/Floevale/main/dist/Floevale-2.1-Windows-x64-Portable.zip",
+    "healthUrl": "",
+    "flagship": false,
+    "wide": false,
+    "monitorUptime": false,
+    "tags": [
+      "C++17",
+      "Win32",
+      "Desktop Overlay"
+    ],
+    "platforms": [
+      "Windows 10 / 11 (x64)"
+    ],
+    "badge": {
+      "ru": "",
+      "en": ""
+    },
+    "nameSize": "text-2xl",
+    "descSize": "text-sm",
+    "rating": null,
+    "order": 45,
+    "description": {
+      "ru": "Погода на рабочем столе Windows. Снег ложится на края окон и осыпается при их перемещении. Можно включить дождь, листопад или цветение сакуры. Слой пропускает клики, а приложение запускается без установки.",
+      "en": "A weather overlay for the Windows desktop. Snow settles on window edges and falls when you move them. Switch to rain, falling leaves or cherry blossoms whenever you like. Clicks pass through the overlay, and the app runs without installation."
+    },
+    "desc": "<span class=\"lang-en\">A weather overlay for the Windows desktop. Snow settles on window edges and falls when you move them. Switch to rain, falling leaves or cherry blossoms whenever you like. Clicks pass through the overlay, and the app runs without installation.</span><span class=\"lang-ru\">Погода на рабочем столе Windows. Снег ложится на края окон и осыпается при их перемещении. Можно включить дождь, листопад или цветение сакуры. Слой пропускает клики, а приложение запускается без установки.</span>"
+  },
+  {
     "id": "walkguard",
     "name": "WalkGuard",
     "description": {
-      "ru": "Экспериментальный помощник для пешеходов: анализирует камеру на телефоне и показывает предупреждения поверх других приложений. Работает без облака.",
-      "en": "An experimental pedestrian attention aid that analyses the camera on-device and shows warnings above other apps, without cloud processing."
+      "ru": "Экспериментальный помощник для пешеходов на Android. Анализирует кадры с задней камеры на телефоне и показывает точечный сигнал поверх других приложений. Работает без интернета.",
+      "en": "An experimental Android app for pedestrian awareness. It analyses the rear camera on the phone and shows a dot-matrix warning over other apps. It works offline."
     },
     "kind": "mobile",
     "status": "live",
@@ -172,7 +207,7 @@
       "Flutter",
       "Kotlin",
       "CameraX",
-      "On-device AI"
+      "LiteRT"
     ],
     "rating": null,
     "flagship": false,
@@ -185,7 +220,7 @@
     },
     "order": 50,
     "uptime": null,
-    "desc": "<span class=\"lang-en\">An experimental pedestrian attention aid that analyses the camera on-device and shows warnings above other apps, without cloud processing.</span><span class=\"lang-ru\">Экспериментальный помощник для пешеходов: анализирует камеру на телефоне и показывает предупреждения поверх других приложений. Работает без облака.</span>"
+    "desc": "<span class=\"lang-en\">An experimental Android app for pedestrian awareness. It analyses the rear camera on the phone and shows a dot-matrix warning over other apps. It works offline.</span><span class=\"lang-ru\">Экспериментальный помощник для пешеходов на Android. Анализирует кадры с задней камеры на телефоне и показывает точечный сигнал поверх других приложений. Работает без интернета.</span>"
   },
   {
     "id": "waypoint-ai",

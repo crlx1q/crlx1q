@@ -57,7 +57,7 @@ test('ordering is stable, including legacy entries without an explicit position'
 });
 
 test('published selection matches the approved products and excludes unavailable Capsule', () => {
-    const expected = ['UMA', 'GlukVPN', 'GlukWave', 'AiStudyMate', 'WalkGuard', 'WayPoint AI', 'Sprout AI', 'Detox', 'FoodLensAI', 'AntiMat', 'DrawTogether', 'Tasco', 'FitLock', 'Focus Duel', 'AR Camera Translate', 'AdMute', 'GlukHub'];
+    const expected = ['UMA', 'GlukVPN', 'GlukWave', 'AiStudyMate', 'Floevale', 'WalkGuard', 'WayPoint AI', 'Sprout AI', 'Detox', 'FoodLensAI', 'AntiMat', 'DrawTogether', 'Tasco', 'FitLock', 'Focus Duel', 'AR Camera Translate', 'AdMute', 'GlukHub'];
     assert.deepEqual(sortProjects(catalog).map(p => p.name), expected);
     assert.equal(new Set(catalog.map(p => p.id)).size, catalog.length);
     for (const name of ['GlukHub', 'FitLock', 'Focus Duel', 'AR Camera Translate']) assert.equal(catalog.find(p => p.name === name).status, 'wip');
